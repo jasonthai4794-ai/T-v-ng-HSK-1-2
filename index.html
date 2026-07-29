@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0ABAB5">
+  <title>Flashcard từ vựng HSK 1–2</title>
+  <style>
+    :root {
+      --primary: #0abab5;
+      --primary-dark: #078f8b;
+      --primary-deep: #056c69;
+      --primary-soft: #e8f9f8;
+      --ink: #132423;
+      --muted: #58706f;
+      --line: #d7e8e7;
+      --paper: #ffffff;
+      --bg: #f3f8f8;
+      --good: #17845f;
+      --good-soft: #e6f6ef;
+      --warn: #b66a13;
+      --warn-soft: #fff4df;
+      --bad: #b54141;
+      --bad-soft: #fff0f0;
+      --shadow: 0 18px 50px rgba(13, 78, 76, .11);
+      --font-sans: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-zh: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Source Han Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(10, 186, 181, .12), transparent 30rem),
+        radial-gradient(circle at 92% 12%, rgba(10, 186, 181, .08), transparent 26rem),
+        var(--bg);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+    }
+
+    button, input, select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(10, 186, 181, .28);
+      outline-offset: 2px;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 4vw, 42px);
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary-deep), var(--primary) 70%);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "词";
+      position: absolute;
+      right: clamp(18px, 5vw, 58px);
+      top: 50%;
+      translate: 0 -52%;
+      color: rgba(255, 255, 255, .10);
+      font: 800 clamp(110px, 17vw, 210px)/1 var(--font-zh);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      opacity: .82;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 14px 0 0;
+      color: rgba(255, 255, 255, .88);
+      font-size: clamp(14px, 2vw, 17px);
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .hero-stat {
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, .13);
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .hero-stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      opacity: .84;
+    }
+
+    .tabs {
+      position: sticky;
+      z-index: 20;
+      top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+      padding: 7px;
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(215, 232, 231, .9);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(14, 61, 60, .08);
+      backdrop-filter: blur(12px);
+    }
+
+    .tab {
+      min-height: 46px;
+      padding: 9px 12px;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 13px;
+      font-weight: 800;
+    }
+
+    .tab.active {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 8px 18px rgba(10, 186, 181, .22);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .toolbar,
+    .surface {
+      background: rgba(255, 255, 255, .94);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 12px 36px rgba(14, 61, 60, .07);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.15fr 1.15fr 1.4fr auto;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin: 0 0 5px 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select,
+    .typing-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 15px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      font-weight: 800;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .btn:active { transform: translateY(0); }
+    .btn.primary { color: #fff; background: var(--primary); border-color: var(--primary); }
+    .btn.primary:hover { background: var(--primary-dark); }
+    .btn.soft { color: var(--primary-deep); background: var(--primary-soft); border-color: transparent; }
+    .btn.good { color: var(--good); background: var(--good-soft); border-color: transparent; }
+    .btn.warn { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+    .btn.bad { color: var(--bad); background: var(--bad-soft); border-color: transparent; }
+
+    .toolbar-action {
+      align-self: end;
+      white-space: nowrap;
+    }
+
+    .study-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(270px, .75fr);
+      gap: 16px;
+    }
+
+    .card-area { padding: clamp(16px, 3vw, 28px); }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 29px;
+      padding: 5px 10px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .flash-scene {
+      min-height: 440px;
+      perspective: 1400px;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 440px;
+      transform-style: preserve-3d;
+      transition: transform .58s cubic-bezier(.2, .7, .2, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: clamp(22px, 5vw, 50px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 16px 42px rgba(17, 67, 65, .10);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .face.front::before,
+    .face.front::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(10, 186, 181, .08);
+    }
+
+    .face.front::before { width: 230px; height: 230px; left: -90px; top: -90px; }
+    .face.front::after { width: 180px; height: 180px; right: -70px; bottom: -70px; }
+
+    .front-word {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      text-align: center;
+      overflow-wrap: anywhere;
+      font: 800 clamp(60px, 10vw, 108px)/1.12 var(--font-zh);
+      letter-spacing: .03em;
+    }
+
+    .face.back {
+      transform: rotateY(180deg);
+      align-content: center;
+      background:
+        linear-gradient(145deg, rgba(232, 249, 248, .9), #fff 55%),
+        #fff;
+    }
+
+    .back-content {
+      width: min(660px, 100%);
+      text-align: center;
+    }
+
+    .back-word {
+      margin: 0;
+      font: 800 clamp(38px, 6vw, 62px)/1.1 var(--font-zh);
+    }
+
+    .back-pinyin {
+      margin-top: 10px;
+      color: var(--primary-deep);
+      font-size: clamp(19px, 3vw, 27px);
+      font-weight: 800;
+    }
+
+    .back-meaning {
+      margin-top: 8px;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 850;
+    }
+
+    .example-box {
+      margin-top: 24px;
+      padding: 17px 18px;
+      text-align: left;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+
+    .example-zh {
+      margin: 0;
+      font: 650 clamp(18px, 2.4vw, 23px)/1.55 var(--font-zh);
+    }
+
+    .example-vi {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card-controls,
+    .rating-row,
+    .inline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .card-controls { margin-top: 14px; }
+    .rating-row { margin-top: 10px; }
+
+    .side { padding: 22px; }
+
+    .side h2,
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .progress-track {
+      height: 11px;
+      margin-top: 12px;
+      overflow: hidden;
+      background: #e7efef;
+      border-radius: 999px;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #6ed8d4);
+      border-radius: inherit;
+      transition: width .3s ease;
+    }
+
+    .stat-list {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .stat-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      background: #f7fbfb;
+      border-radius: 12px;
+    }
+
+    .stat-line span { color: var(--muted); font-size: 13px; }
+    .stat-line strong { font-size: 18px; }
+
+    .tip {
+      margin: 16px 0 0;
+      padding: 13px 14px;
+      color: var(--muted);
+      background: var(--primary-soft);
+      border-radius: 13px;
+      font-size: 13px;
+    }
+
+    .section-shell { padding: clamp(18px, 3vw, 28px); }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .word-item {
+      min-width: 0;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+
+    .word-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .word-item .zh {
+      font: 800 29px/1.25 var(--font-zh);
+      overflow-wrap: anywhere;
+    }
+
+    .word-item .py {
+      margin-top: 5px;
+      color: var(--primary-deep);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .word-item .vi {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .state-dot {
+      flex: 0 0 auto;
+      width: 10px;
+      height: 10px;
+      margin-top: 8px;
+      background: #cad7d6;
+      border-radius: 50%;
+    }
+
+    .state-dot.learning { background: #e6a13f; }
+    .state-dot.known { background: var(--good); }
+
+    .practice-box {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .question-kicker {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .quiz-word {
+      margin: 10px 0 22px;
+      font: 800 clamp(56px, 9vw, 90px)/1.1 var(--font-zh);
+      overflow-wrap: anywhere;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quiz-option {
+      min-height: 58px;
+      padding: 12px 15px;
+      text-align: left;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .quiz-option:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-option.correct { color: var(--good); background: var(--good-soft); border-color: #91d3bb; }
+    .quiz-option.wrong { color: var(--bad); background: var(--bad-soft); border-color: #e5a3a3; }
+    .quiz-option:disabled { cursor: default; }
+
+    .feedback {
+      min-height: 28px;
+      margin: 15px 0 0;
+      font-weight: 800;
+    }
+
+    .feedback.good-text { color: var(--good); }
+    .feedback.bad-text { color: var(--bad); }
+
+    .typing-prompt {
+      margin: 16px 0;
+      padding: 20px;
+      background: var(--primary-soft);
+      border-radius: 18px;
+    }
+
+    .typing-meaning {
+      margin: 0;
+      font-size: clamp(23px, 4vw, 34px);
+      font-weight: 850;
+    }
+
+    .typing-example {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .typing-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .typing-input {
+      min-height: 54px;
+      text-align: center;
+      font: 700 25px/1 var(--font-zh);
+    }
+
+    .typing-answer {
+      min-height: 86px;
+      margin-top: 16px;
+      padding: 14px;
+      background: #f8fbfb;
+      border-radius: 15px;
+    }
+
+    .typing-answer .zh { font: 800 34px/1.2 var(--font-zh); }
+    .typing-answer .py { color: var(--primary-deep); font-weight: 750; }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 34px;
+      color: var(--muted);
+      text-align: center;
+      background: #f8fbfb;
+      border-radius: 17px;
+    }
+
+    .footer-note {
+      margin: 20px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .study-layout { grid-template-columns: 1fr; }
+      .word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .side { order: -1; }
+      .stat-list { grid-template-columns: repeat(3, 1fr); }
+      .stat-line { display: block; text-align: center; }
+      .stat-line span { display: block; }
+    }
+
+    @media (max-width: 640px) {
+      .app { width: min(100% - 20px, 1180px); padding-top: 10px; }
+      .hero { border-radius: 22px; }
+      .hero::after { display: none; }
+      .tabs {
+        top: 5px;
+        grid-template-columns: repeat(2, 1fr);
+        border-radius: 16px;
+      }
+      .tab { min-height: 42px; font-size: 13px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .toolbar-action { width: 100%; }
+      .flash-scene, .flashcard { min-height: 430px; }
+      .face { border-radius: 20px; }
+      .card-controls .btn,
+      .rating-row .btn { flex: 1 1 120px; }
+      .word-grid { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .typing-form { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head .badge { margin-top: 10px; }
+      .stat-list { grid-template-columns: 1fr; }
+      .stat-line { display: flex; text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .hero, .tabs, .toolbar, .card-controls, .rating-row, .side { display: none !important; }
+      .app { width: 100%; padding: 0; }
+      .panel { display: none !important; }
+      #listPanel { display: block !important; }
+      .surface { border: 0; box-shadow: none; }
+      .word-grid { grid-template-columns: repeat(3, 1fr); }
+      .word-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">读 · 记 · 用</p>
+      <h1>Flashcard từ vựng HSK 1–2</h1>
+      <p class="hero-copy">300 từ theo HSK 2.0: mặt trước chỉ có chữ Hán; lật thẻ để xem pinyin, nghĩa Việt, ví dụ và bản dịch. Tiến độ được lưu tự động trên trình duyệt.</p>
+      <div class="hero-stats" aria-label="Tổng quan học tập">
+        <div class="hero-stat"><strong id="totalStat">300</strong><span>Tổng số từ</span></div>
+        <div class="hero-stat"><strong id="poolStat">300</strong><span>Trong bộ hiện tại</span></div>
+        <div class="hero-stat"><strong id="knownStat">0</strong><span>Đã nhớ</span></div>
+        <div class="hero-stat"><strong id="masteryStat">0%</strong><span>Mức hoàn thành</span></div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Chế độ học">
+      <button class="tab active" type="button" data-tab="cardsPanel">Flashcard</button>
+      <button class="tab" type="button" data-tab="listPanel">Danh sách</button>
+      <button class="tab" type="button" data-tab="quizPanel">Trắc nghiệm</button>
+      <button class="tab" type="button" data-tab="typingPanel">Luyện gõ</button>
+    </nav>
+
+    <section class="toolbar" aria-label="Bộ lọc từ vựng">
+      <div class="field">
+        <label for="levelFilter">Cấp độ</label>
+        <select id="levelFilter">
+          <option value="all">HSK 1 + HSK 2</option>
+          <option value="1">Chỉ HSK 1</option>
+          <option value="2">Chỉ HSK 2</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="topicFilter">Chủ đề</label>
+        <select id="topicFilter"><option value="all">Tất cả chủ đề</option></select>
+      </div>
+      <div class="field">
+        <label for="searchInput">Tìm kiếm</label>
+        <input id="searchInput" type="search" placeholder="Chữ Hán, pinyin hoặc nghĩa Việt…" autocomplete="off">
+      </div>
+      <button class="btn soft toolbar-action" id="shuffleBtn" type="button">Xáo trộn bộ thẻ</button>
+    </section>
+
+    <section class="panel active" id="cardsPanel">
+      <div class="study-layout">
+        <article class="surface card-area">
+          <div class="card-meta">
+            <span class="badge" id="cardLevel">HSK 1</span>
+            <span id="cardPosition">Thẻ 1 / 300</span>
+          </div>
+
+          <div class="flash-scene">
+            <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Lật flashcard" aria-pressed="false">
+              <section class="face front" aria-label="Mặt trước">
+                <div class="front-word" id="frontWord">一</div>
+              </section>
+              <section class="face back" aria-label="Mặt sau">
+                <div class="back-content">
+                  <p class="back-word" id="backWord">一</p>
+                  <div class="back-pinyin" id="backPinyin">yī</div>
+                  <div class="back-meaning" id="backMeaning">một</div>
+                  <div class="example-box">
+                    <p class="example-zh" id="backExample">我有一个苹果。</p>
+                    <p class="example-vi" id="backExampleVi">Tôi có một quả táo.</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="card-controls">
+            <button class="btn" id="prevBtn" type="button">← Thẻ trước</button>
+            <button class="btn primary" id="flipBtn" type="button">Lật thẻ</button>
+            <button class="btn soft" id="speakBtn" type="button">Nghe phát âm</button>
+            <button class="btn" id="nextBtn" type="button">Thẻ tiếp →</button>
+          </div>
+          <div class="rating-row" aria-label="Đánh giá mức độ nhớ">
+            <button class="btn bad" type="button" data-rate="new">1 · Chưa nhớ</button>
+            <button class="btn warn" type="button" data-rate="learning">2 · Đang học</button>
+            <button class="btn good" type="button" data-rate="known">3 · Đã nhớ</button>
+          </div>
+        </article>
+
+        <aside class="surface side">
+          <h2>Tiến độ bộ hiện tại</h2>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="stat-list">
+            <div class="stat-line"><span>Chưa nhớ</span><strong id="newCount">300</strong></div>
+            <div class="stat-line"><span>Đang học</span><strong id="learningCount">0</strong></div>
+            <div class="stat-line"><span>Đã nhớ</span><strong id="knownCount">0</strong></div>
+          </div>
+          <div class="field">
+            <label for="statusFilter">Lọc theo tiến độ</label>
+            <select id="statusFilter">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="new">Chỉ từ chưa nhớ</option>
+              <option value="learning">Chỉ từ đang học</option>
+              <option value="known">Chỉ từ đã nhớ</option>
+            </select>
+          </div>
+          <div class="inline-actions" style="margin-top:12px">
+            <button class="btn" id="resetBtn" type="button">Xóa tiến độ</button>
+            <button class="btn" id="printBtn" type="button">In danh sách</button>
+          </div>
+          <p class="tip">Phím tắt: <b>Space</b> lật thẻ, <b>←/→</b> chuyển thẻ, <b>1/2/3</b> đánh dấu mức nhớ.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" id="listPanel">
+      <article class="surface section-shell">
+        <div class="section-head">
+          <div>
+            <h2>Danh sách từ vựng</h2>
+            <p>Tra nhanh chữ Hán, pinyin, nghĩa Việt và trạng thái ghi nhớ.</p>
+          </div>
+          <span class="badge" id="listCount">300 mục</span>
+        </div>
+        <div class="word-grid" id="wordGrid"></div>
+      </article>
+    </section>
+
+    <section class="panel" id="quizPanel">
+      <article class="surface section-shell">
+        <div class="practice-box">
+          <p class="question-kicker" id="quizKicker">Câu 1 · Điểm 0/0</p>
+          <h2>Chọn nghĩa đúng</h2>
+          <div class="quiz-word" id="quizWord">一</div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+          <button class="btn primary" id="nextQuizBtn" type="button" hidden>Câu tiếp theo</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="typingPanel">
+      <article class="surface section-shell">
+        <div class="practice-box">
+          <p class="question-kicker" id="typingKicker">Câu 1 · Đúng 0/0</p>
+          <h2>Gõ chữ Hán theo nghĩa</h2>
+          <div class="typing-prompt">
+            <p class="typing-meaning" id="typingMeaning">một</p>
+            <p class="typing-example" id="typingExampleVi">Ví dụ: Tôi có một quả táo.</p>
+          </div>
+          <form class="typing-form" id="typingForm">
+            <label class="sr-only" for="typingInput">Nhập chữ Hán</label>
+            <input class="typing-input" id="typingInput" type="text" lang="zh-Hans" placeholder="Nhập chữ Hán…" autocomplete="off" autocapitalize="off">
+            <button class="btn primary" type="submit">Kiểm tra</button>
+          </form>
+          <div class="typing-answer" id="typingAnswer" aria-live="polite">
+            <span style="color:var(--muted)">Nhập đáp án rồi bấm “Kiểm tra”.</span>
+          </div>
+          <div class="inline-actions" style="margin-top:12px">
+            <button class="btn" id="showTypingBtn" type="button">Hiện đáp án</button>
+            <button class="btn soft" id="nextTypingBtn" type="button">Từ tiếp theo</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer-note">HSK 1–2 · 300 mục từ · Dữ liệu học tập lưu cục bộ trên thiết bị</p>
+  </main>
+
+  <script id="vocabData" type="application/json">[{"id":"hsk1-001","level":1,"word":"一","pinyin":"yī","meaning":"một","example":"我有一个苹果。","exampleVi":"Tôi có một quả táo.","topic":"Số đếm & thời gian"},{"id":"hsk1-002","level":1,"word":"一点儿","pinyin":"yìdiǎnr","meaning":"một chút","example":"我想喝一点儿水。","exampleVi":"Tôi muốn uống một chút nước.","topic":"Số đếm & thời gian"},{"id":"hsk1-003","level":1,"word":"七","pinyin":"qī","meaning":"bảy","example":"一个星期有七天。","exampleVi":"Một tuần có bảy ngày.","topic":"Số đếm & thời gian"},{"id":"hsk1-004","level":1,"word":"三","pinyin":"sān","meaning":"ba","example":"我有三本书。","exampleVi":"Tôi có ba quyển sách.","topic":"Số đếm & thời gian"},{"id":"hsk1-005","level":1,"word":"上","pinyin":"shàng","meaning":"trên; lên","example":"书在桌子上。","exampleVi":"Sách ở trên bàn.","topic":"Vị trí & phương hướng"},{"id":"hsk1-006","level":1,"word":"上午","pinyin":"shàngwǔ","meaning":"buổi sáng","example":"我上午学习汉语。","exampleVi":"Tôi học tiếng Trung vào buổi sáng.","topic":"Số đếm & thời gian"},{"id":"hsk1-007","level":1,"word":"下","pinyin":"xià","meaning":"dưới; xuống","example":"猫在椅子下。","exampleVi":"Con mèo ở dưới ghế.","topic":"Vị trí & phương hướng"},{"id":"hsk1-008","level":1,"word":"下午","pinyin":"xiàwǔ","meaning":"buổi chiều","example":"我们下午去学校。","exampleVi":"Buổi chiều chúng tôi đi đến trường.","topic":"Số đếm & thời gian"},{"id":"hsk1-009","level":1,"word":"下雨","pinyin":"xiàyǔ","meaning":"mưa; trời mưa","example":"今天下雨了。","exampleVi":"Hôm nay trời mưa rồi.","topic":"Thời tiết & thiên nhiên"},{"id":"hsk1-010","level":1,"word":"不","pinyin":"bù","meaning":"không","example":"我不喝咖啡。","exampleVi":"Tôi không uống cà phê.","topic":"Từ chức năng"},{"id":"hsk1-011","level":1,"word":"不客气","pinyin":"búkèqi","meaning":"không có gì; đừng khách sáo","example":"谢谢！不客气。","exampleVi":"Cảm ơn! Không có gì.","topic":"Giao tiếp"},{"id":"hsk1-012","level":1,"word":"东西","pinyin":"dōngxi","meaning":"đồ vật; thứ","example":"我买了一些东西。","exampleVi":"Tôi đã mua một ít đồ.","topic":"Đồ vật"},{"id":"hsk1-013","level":1,"word":"个","pinyin":"gè","meaning":"cái; người (lượng từ thông dụng)","example":"我有三个朋友。","exampleVi":"Tôi có ba người bạn.","topic":"Lượng từ"},{"id":"hsk1-014","level":1,"word":"中午","pinyin":"zhōngwǔ","meaning":"buổi trưa","example":"我们中午吃米饭。","exampleVi":"Buổi trưa chúng tôi ăn cơm.","topic":"Số đếm & thời gian"},{"id":"hsk1-015","level":1,"word":"中国","pinyin":"zhōngguó","meaning":"Trung Quốc","example":"我住在中国。","exampleVi":"Tôi sống ở Trung Quốc.","topic":"Địa điểm"},{"id":"hsk1-016","level":1,"word":"九","pinyin":"jiǔ","meaning":"chín","example":"现在九点。","exampleVi":"Bây giờ là chín giờ.","topic":"Số đếm & thời gian"},{"id":"hsk1-017","level":1,"word":"书","pinyin":"shū","meaning":"sách","example":"这是我的汉语书。","exampleVi":"Đây là sách tiếng Trung của tôi.","topic":"Học tập & công việc"},{"id":"hsk1-018","level":1,"word":"买","pinyin":"mǎi","meaning":"mua","example":"我想买一杯茶。","exampleVi":"Tôi muốn mua một cốc trà.","topic":"Hành động"},{"id":"hsk1-019","level":1,"word":"了","pinyin":"liǎo","meaning":"rồi; đã (trợ từ)","example":"我吃饭了。","exampleVi":"Tôi ăn cơm rồi.","topic":"Từ chức năng"},{"id":"hsk1-020","level":1,"word":"二","pinyin":"èr","meaning":"hai","example":"今天是二号。","exampleVi":"Hôm nay là ngày mùng hai.","topic":"Số đếm & thời gian"},{"id":"hsk1-021","level":1,"word":"五","pinyin":"wǔ","meaning":"năm","example":"我家有五个人。","exampleVi":"Nhà tôi có năm người.","topic":"Số đếm & thời gian"},{"id":"hsk1-022","level":1,"word":"些","pinyin":"xiē","meaning":"một vài; một số","example":"我买了一些水果。","exampleVi":"Tôi đã mua một ít hoa quả.","topic":"Lượng từ"},{"id":"hsk1-023","level":1,"word":"人","pinyin":"rén","meaning":"người","example":"他是中国人。","exampleVi":"Anh ấy là người Trung Quốc.","topic":"Con người"},{"id":"hsk1-024","level":1,"word":"什么","pinyin":"shénme","meaning":"cái gì; gì","example":"你想吃什么？","exampleVi":"Bạn muốn ăn gì?","topic":"Từ để hỏi"},{"id":"hsk1-025","level":1,"word":"今天","pinyin":"jīntiān","meaning":"hôm nay","example":"今天天气很好。","exampleVi":"Hôm nay thời tiết rất đẹp.","topic":"Số đếm & thời gian"},{"id":"hsk1-026","level":1,"word":"他","pinyin":"tā","meaning":"anh ấy; ông ấy","example":"他是我的老师。","exampleVi":"Thầy ấy là giáo viên của tôi.","topic":"Đại từ"},{"id":"hsk1-027","level":1,"word":"会","pinyin":"huì","meaning":"biết; có thể (kỹ năng)","example":"我会写汉字。","exampleVi":"Tôi biết viết chữ Hán.","topic":"Hành động"},{"id":"hsk1-028","level":1,"word":"住","pinyin":"zhù","meaning":"ở; sống","example":"我住在北京。","exampleVi":"Tôi sống ở Bắc Kinh.","topic":"Hành động"},{"id":"hsk1-029","level":1,"word":"你","pinyin":"nǐ","meaning":"bạn; anh; chị","example":"你叫什么名字？","exampleVi":"Bạn tên là gì?","topic":"Đại từ"},{"id":"hsk1-030","level":1,"word":"做","pinyin":"zuò","meaning":"làm","example":"妈妈在做饭。","exampleVi":"Mẹ đang nấu cơm.","topic":"Hành động"},{"id":"hsk1-031","level":1,"word":"儿子","pinyin":"érzi","meaning":"con trai","example":"他儿子五岁。","exampleVi":"Con trai anh ấy năm tuổi.","topic":"Gia đình"},{"id":"hsk1-032","level":1,"word":"先生","pinyin":"xiānsheng","meaning":"ông; ngài; tiên sinh","example":"王先生是医生。","exampleVi":"Ông Vương là bác sĩ.","topic":"Con người"},{"id":"hsk1-033","level":1,"word":"八","pinyin":"bā","meaning":"tám","example":"我八点去上班。","exampleVi":"Tôi đi làm lúc tám giờ.","topic":"Số đếm & thời gian"},{"id":"hsk1-034","level":1,"word":"六","pinyin":"liù","meaning":"sáu","example":"我每天六点起床。","exampleVi":"Mỗi ngày tôi thức dậy lúc sáu giờ.","topic":"Số đếm & thời gian"},{"id":"hsk1-035","level":1,"word":"再见","pinyin":"zàijiàn","meaning":"tạm biệt","example":"老师，再见！","exampleVi":"Tạm biệt thầy/cô!","topic":"Giao tiếp"},{"id":"hsk1-036","level":1,"word":"写","pinyin":"xiě","meaning":"viết","example":"请写你的名字。","exampleVi":"Hãy viết tên của bạn.","topic":"Học tập & công việc"},{"id":"hsk1-037","level":1,"word":"冷","pinyin":"lěng","meaning":"lạnh","example":"今天很冷。","exampleVi":"Hôm nay rất lạnh.","topic":"Thời tiết & thiên nhiên"},{"id":"hsk1-038","level":1,"word":"几","pinyin":"jǐ","meaning":"mấy; bao nhiêu","example":"你家有几个人？","exampleVi":"Nhà bạn có mấy người?","topic":"Từ để hỏi"},{"id":"hsk1-039","level":1,"word":"出租车","pinyin":"chūzūchē","meaning":"taxi","example":"我们坐出租车去机场。","exampleVi":"Chúng tôi đi taxi đến sân bay.","topic":"Giao thông"},{"id":"hsk1-040","level":1,"word":"分钟","pinyin":"fēnzhōng","meaning":"phút","example":"请等五分钟。","exampleVi":"Hãy đợi năm phút.","topic":"Số đếm & thời gian"},{"id":"hsk1-041","level":1,"word":"前面","pinyin":"qiánmiàn","meaning":"phía trước","example":"学校在前面。","exampleVi":"Trường học ở phía trước.","topic":"Vị trí & phương hướng"},{"id":"hsk1-042","level":1,"word":"北京","pinyin":"běijīng","meaning":"Bắc Kinh","example":"明天我去北京。","exampleVi":"Ngày mai tôi đi Bắc Kinh.","topic":"Địa điểm"},{"id":"hsk1-043","level":1,"word":"医生","pinyin":"yīshēng","meaning":"bác sĩ","example":"她是医院的医生。","exampleVi":"Cô ấy là bác sĩ của bệnh viện.","topic":"Sức khỏe"},{"id":"hsk1-044","level":1,"word":"医院","pinyin":"yīyuàn","meaning":"bệnh viện","example":"妈妈在医院工作。","exampleVi":"Mẹ làm việc ở bệnh viện.","topic":"Sức khỏe"},{"id":"hsk1-045","level":1,"word":"十","pinyin":"shí","meaning":"mười","example":"这本书十块钱。","exampleVi":"Quyển sách này giá mười tệ.","topic":"Số đếm & thời gian"},{"id":"hsk1-046","level":1,"word":"去","pinyin":"qù","meaning":"đi","example":"我下午去学校。","exampleVi":"Buổi chiều tôi đi đến trường.","topic":"Hành động"},{"id":"hsk1-047","level":1,"word":"叫","pinyin":"jiào","meaning":"tên là; gọi","example":"我叫李明。","exampleVi":"Tôi tên là Lý Minh.","topic":"Giao tiếp"},{"id":"hsk1-048","level":1,"word":"号","pinyin":"hào","meaning":"ngày; số","example":"今天是五月三号。","exampleVi":"Hôm nay là ngày 3 tháng 5.","topic":"Số đếm & thời gian"},{"id":"hsk1-049","level":1,"word":"吃","pinyin":"chī","meaning":"ăn","example":"我们一起吃米饭。","exampleVi":"Chúng ta cùng ăn cơm.","topic":"Ăn uống"},{"id":"hsk1-050","level":1,"word":"同学","pinyin":"tóngxué","meaning":"bạn học","example":"他是我的同学。","exampleVi":"Cậu ấy là bạn học của tôi.","topic":"Học tập & công việc"},{"id":"hsk1-051","level":1,"word":"名字","pinyin":"míngzi","meaning":"tên","example":"你的名字是什么？","exampleVi":"Tên của bạn là gì?","topic":"Con người"},{"id":"hsk1-052","level":1,"word":"后面","pinyin":"hòumiàn","meaning":"phía sau","example":"商店在学校后面。","exampleVi":"Cửa hàng ở phía sau trường học.","topic":"Vị trí & phương hướng"},{"id":"hsk1-053","level":1,"word":"吗","pinyin":"ma","meaning":"không; à (trợ từ nghi vấn)","example":"你是学生吗？","exampleVi":"Bạn là học sinh phải không?","topic":"Từ chức năng"},{"id":"hsk1-054","level":1,"word":"听","pinyin":"tīng","meaning":"nghe","example":"我喜欢听汉语。","exampleVi":"Tôi thích nghe tiếng Trung.","topic":"Hành động"},{"id":"hsk1-055","level":1,"word":"呢","pinyin":"ne","meaning":"thì sao; nhỉ (trợ từ)","example":"我很好，你呢？","exampleVi":"Tôi rất khỏe, còn bạn thì sao?","topic":"Từ chức năng"},{"id":"hsk1-056","level":1,"word":"和","pinyin":"hé","meaning":"và; với","example":"我和朋友去看电影。","exampleVi":"Tôi và bạn đi xem phim.","topic":"Từ chức năng"},{"id":"hsk1-057","level":1,"word":"哪","pinyin":"nǎ","meaning":"nào","example":"你喜欢哪本书？","exampleVi":"Bạn thích quyển sách nào?","topic":"Từ để hỏi"},{"id":"hsk1-058","level":1,"word":"哪儿","pinyin":"nǎr","meaning":"ở đâu; đâu","example":"你住在哪儿？","exampleVi":"Bạn sống ở đâu?","topic":"Từ để hỏi"},{"id":"hsk1-059","level":1,"word":"商店","pinyin":"shāngdiàn","meaning":"cửa hàng","example":"我去商店买水果。","exampleVi":"Tôi đi cửa hàng mua hoa quả.","topic":"Địa điểm"},{"id":"hsk1-060","level":1,"word":"喂（叹词）","pinyin":"wèi","meaning":"alô; này","example":"喂，请问王老师在吗？","exampleVi":"Alô, xin hỏi thầy Vương có ở đó không?","topic":"Giao tiếp"},{"id":"hsk1-061","level":1,"word":"喜欢","pinyin":"xǐhuan","meaning":"thích","example":"我喜欢学习汉语。","exampleVi":"Tôi thích học tiếng Trung.","topic":"Cảm xúc"},{"id":"hsk1-062","level":1,"word":"喝","pinyin":"hē","meaning":"uống","example":"爸爸喜欢喝茶。","exampleVi":"Bố thích uống trà.","topic":"Ăn uống"},{"id":"hsk1-063","level":1,"word":"四","pinyin":"sì","meaning":"bốn","example":"桌子上有四个杯子。","exampleVi":"Trên bàn có bốn cái cốc.","topic":"Số đếm & thời gian"},{"id":"hsk1-064","level":1,"word":"回","pinyin":"huí","meaning":"về; quay lại","example":"我下午五点回家。","exampleVi":"Tôi về nhà lúc năm giờ chiều.","topic":"Hành động"},{"id":"hsk1-065","level":1,"word":"在","pinyin":"zài","meaning":"ở; tại; đang","example":"我在学校学习。","exampleVi":"Tôi học ở trường.","topic":"Từ chức năng"},{"id":"hsk1-066","level":1,"word":"坐","pinyin":"zuò","meaning":"ngồi; đi bằng","example":"请坐这儿。","exampleVi":"Mời ngồi ở đây.","topic":"Hành động"},{"id":"hsk1-067","level":1,"word":"块","pinyin":"kuài","meaning":"tệ; miếng; cục (lượng từ)","example":"这个苹果三块钱。","exampleVi":"Quả táo này giá ba tệ.","topic":"Lượng từ"},{"id":"hsk1-068","level":1,"word":"多","pinyin":"duō","meaning":"nhiều; bao nhiêu","example":"这里有很多人。","exampleVi":"Ở đây có rất nhiều người.","topic":"Miêu tả"},{"id":"hsk1-069","level":1,"word":"多少","pinyin":"duōshao","meaning":"bao nhiêu","example":"这件衣服多少钱？","exampleVi":"Bộ quần áo này giá bao nhiêu?","topic":"Từ để hỏi"},{"id":"hsk1-070","level":1,"word":"大","pinyin":"dà","meaning":"to; lớn","example":"这个苹果很大。","exampleVi":"Quả táo này rất to.","topic":"Miêu tả"},{"id":"hsk1-071","level":1,"word":"天气","pinyin":"tiānqì","meaning":"thời tiết","example":"今天天气怎么样？","exampleVi":"Thời tiết hôm nay thế nào?","topic":"Thời tiết & thiên nhiên"},{"id":"hsk1-072","level":1,"word":"太","pinyin":"tài","meaning":"quá; rất","example":"这个菜太好吃了。","exampleVi":"Món này ngon quá.","topic":"Từ chức năng"},{"id":"hsk1-073","level":1,"word":"女儿","pinyin":"nǚ'ér","meaning":"con gái","example":"我女儿喜欢看电视。","exampleVi":"Con gái tôi thích xem tivi.","topic":"Gia đình"},{"id":"hsk1-074","level":1,"word":"她","pinyin":"tā","meaning":"cô ấy; bà ấy","example":"她是我的同学。","exampleVi":"Cô ấy là bạn học của tôi.","topic":"Đại từ"},{"id":"hsk1-075","level":1,"word":"好","pinyin":"hǎo","meaning":"tốt; khỏe; ngon","example":"今天天气很好。","exampleVi":"Hôm nay thời tiết rất đẹp.","topic":"Miêu tả"},{"id":"hsk1-076","level":1,"word":"妈妈","pinyin":"māma","meaning":"mẹ","example":"我妈妈是老师。","exampleVi":"Mẹ tôi là giáo viên.","topic":"Gia đình"},{"id":"hsk1-077","level":1,"word":"字","pinyin":"zì","meaning":"chữ","example":"这个字怎么读？","exampleVi":"Chữ này đọc thế nào?","topic":"Học tập & công việc"},{"id":"hsk1-078","level":1,"word":"学习","pinyin":"xuéxí","meaning":"học; học tập","example":"我每天学习汉语。","exampleVi":"Mỗi ngày tôi học tiếng Trung.","topic":"Học tập & công việc"},{"id":"hsk1-079","level":1,"word":"学校","pinyin":"xuéxiào","meaning":"trường học","example":"学校在医院前面。","exampleVi":"Trường học ở phía trước bệnh viện.","topic":"Địa điểm"},{"id":"hsk1-080","level":1,"word":"学生","pinyin":"xuésheng","meaning":"học sinh; sinh viên","example":"我是汉语学生。","exampleVi":"Tôi là học viên tiếng Trung.","topic":"Học tập & công việc"},{"id":"hsk1-081","level":1,"word":"家","pinyin":"jiā","meaning":"nhà; gia đình","example":"我家有四个人。","exampleVi":"Nhà tôi có bốn người.","topic":"Gia đình"},{"id":"hsk1-082","level":1,"word":"对不起","pinyin":"duìbuqǐ","meaning":"xin lỗi","example":"对不起，我来晚了。","exampleVi":"Xin lỗi, tôi đến muộn.","topic":"Giao tiếp"},{"id":"hsk1-083","level":1,"word":"小","pinyin":"xiǎo","meaning":"nhỏ; bé","example":"这只猫很小。","exampleVi":"Con mèo này rất nhỏ.","topic":"Miêu tả"},{"id":"hsk1-084","level":1,"word":"小姐","pinyin":"xiǎojiě","meaning":"cô; tiểu thư","example":"李小姐在商店工作。","exampleVi":"Cô Lý làm việc ở cửa hàng.","topic":"Con người"},{"id":"hsk1-085","level":1,"word":"少","pinyin":"shǎo","meaning":"ít","example":"杯子里的水很少。","exampleVi":"Nước trong cốc rất ít.","topic":"Miêu tả"},{"id":"hsk1-086","level":1,"word":"岁","pinyin":"suì","meaning":"tuổi","example":"我女儿六岁。","exampleVi":"Con gái tôi sáu tuổi.","topic":"Số đếm & thời gian"},{"id":"hsk1-087","level":1,"word":"工作","pinyin":"gōngzuò","meaning":"làm việc; công việc","example":"我在医院工作。","exampleVi":"Tôi làm việc ở bệnh viện.","topic":"Học tập & công việc"},{"id":"hsk1-088","level":1,"word":"年","pinyin":"nián","meaning":"năm","example":"我在中国住了三年。","exampleVi":"Tôi đã sống ở Trung Quốc ba năm.","topic":"Số đếm & thời gian"},{"id":"hsk1-089","level":1,"word":"开","pinyin":"kāi","meaning":"mở; lái","example":"请开门。","exampleVi":"Hãy mở cửa.","topic":"Hành động"},{"id":"hsk1-090","level":1,"word":"很","pinyin":"hěn","meaning":"rất","example":"她很漂亮。","exampleVi":"Cô ấy rất xinh đẹp.","topic":"Từ chức năng"},{"id":"hsk1-091","level":1,"word":"怎么","pinyin":"zěnme","meaning":"thế nào; làm sao","example":"这个字怎么写？","exampleVi":"Chữ này viết thế nào?","topic":"Từ để hỏi"},{"id":"hsk1-092","level":1,"word":"怎么样","pinyin":"zěnmeyàng","meaning":"thế nào; ra sao","example":"你今天怎么样？","exampleVi":"Hôm nay bạn thế nào?","topic":"Từ để hỏi"},{"id":"hsk1-093","level":1,"word":"想","pinyin":"xiǎng","meaning":"muốn; nghĩ","example":"我想喝茶。","exampleVi":"Tôi muốn uống trà.","topic":"Cảm xúc"},{"id":"hsk1-094","level":1,"word":"我","pinyin":"wǒ","meaning":"tôi; mình","example":"我是越南人。","exampleVi":"Tôi là người Việt Nam.","topic":"Đại từ"},{"id":"hsk1-095","level":1,"word":"我们","pinyin":"wǒmen","meaning":"chúng tôi; chúng ta","example":"我们一起学习。","exampleVi":"Chúng ta cùng học.","topic":"Đại từ"},{"id":"hsk1-096","level":1,"word":"打电话","pinyin":"dǎdiànhuà","meaning":"gọi điện thoại","example":"我给妈妈打电话。","exampleVi":"Tôi gọi điện thoại cho mẹ.","topic":"Hành động"},{"id":"hsk1-097","level":1,"word":"时候","pinyin":"shíhou","meaning":"lúc; thời điểm","example":"你什么时候回家？","exampleVi":"Khi nào bạn về nhà?","topic":"Số đếm & thời gian"},{"id":"hsk1-098","level":1,"word":"明天","pinyin":"míngtiān","meaning":"ngày mai","example":"明天我们去北京。","exampleVi":"Ngày mai chúng tôi đi Bắc Kinh.","topic":"Số đếm & thời gian"},{"id":"hsk1-099","level":1,"word":"星期","pinyin":"xīngqī","meaning":"tuần; thứ","example":"今天星期几？","exampleVi":"Hôm nay là thứ mấy?","topic":"Số đếm & thời gian"},{"id":"hsk1-100","level":1,"word":"昨天","pinyin":"zuótiān","meaning":"hôm qua","example":"我昨天看了电影。","exampleVi":"Hôm qua tôi đã xem phim.","topic":"Số đếm & thời gian"},{"id":"hsk1-101","level":1,"word":"是","pinyin":"shì","meaning":"là; phải","example":"他是我的朋友。","exampleVi":"Anh ấy là bạn của tôi.","topic":"Từ chức năng"},{"id":"hsk1-102","level":1,"word":"月","pinyin":"yuè","meaning":"tháng; mặt trăng","example":"我的生日是七月四号。","exampleVi":"Sinh nhật tôi là ngày 4 tháng 7.","topic":"Số đếm & thời gian"},{"id":"hsk1-103","level":1,"word":"有","pinyin":"yǒu","meaning":"có","example":"桌子上有一本书。","exampleVi":"Trên bàn có một quyển sách.","topic":"Từ chức năng"},{"id":"hsk1-104","level":1,"word":"朋友","pinyin":"péngyou","meaning":"bạn; bạn bè","example":"他是我的好朋友。","exampleVi":"Anh ấy là bạn tốt của tôi.","topic":"Con người"},{"id":"hsk1-105","level":1,"word":"本","pinyin":"běn","meaning":"quyển; cuốn (lượng từ)","example":"我买了两本书。","exampleVi":"Tôi đã mua hai quyển sách.","topic":"Lượng từ"},{"id":"hsk1-106","level":1,"word":"来","pinyin":"lái","meaning":"đến","example":"请来我家喝茶。","exampleVi":"Hãy đến nhà tôi uống trà.","topic":"Hành động"},{"id":"hsk1-107","level":1,"word":"杯子","pinyin":"bēizi","meaning":"cốc; ly","example":"杯子里有水。","exampleVi":"Trong cốc có nước.","topic":"Đồ vật"},{"id":"hsk1-108","level":1,"word":"桌子","pinyin":"zhuōzi","meaning":"cái bàn","example":"书在桌子上。","exampleVi":"Sách ở trên bàn.","topic":"Đồ vật"},{"id":"hsk1-109","level":1,"word":"椅子","pinyin":"yǐzi","meaning":"cái ghế","example":"猫在椅子下面。","exampleVi":"Con mèo ở dưới ghế.","topic":"Đồ vật"},{"id":"hsk1-110","level":1,"word":"水","pinyin":"shuǐ","meaning":"nước","example":"我想喝水。","exampleVi":"Tôi muốn uống nước.","topic":"Ăn uống"},{"id":"hsk1-111","level":1,"word":"水果","pinyin":"shuǐguǒ","meaning":"hoa quả; trái cây","example":"我喜欢吃水果。","exampleVi":"Tôi thích ăn hoa quả.","topic":"Ăn uống"},{"id":"hsk1-112","level":1,"word":"汉语","pinyin":"hànyǔ","meaning":"tiếng Trung; Hán ngữ","example":"她会说汉语。","exampleVi":"Cô ấy biết nói tiếng Trung.","topic":"Học tập & công việc"},{"id":"hsk1-113","level":1,"word":"没关系","pinyin":"méiguānxi","meaning":"không sao","example":"对不起！没关系。","exampleVi":"Xin lỗi! Không sao.","topic":"Giao tiếp"},{"id":"hsk1-114","level":1,"word":"没有","pinyin":"méiyǒu","meaning":"không có; chưa","example":"我没有电脑。","exampleVi":"Tôi không có máy tính.","topic":"Từ chức năng"},{"id":"hsk1-115","level":1,"word":"漂亮","pinyin":"piàoliang","meaning":"xinh đẹp; đẹp","example":"她的衣服很漂亮。","exampleVi":"Quần áo của cô ấy rất đẹp.","topic":"Miêu tả"},{"id":"hsk1-116","level":1,"word":"点","pinyin":"diǎn","meaning":"giờ; chút; điểm","example":"现在八点。","exampleVi":"Bây giờ là tám giờ.","topic":"Số đếm & thời gian"},{"id":"hsk1-117","level":1,"word":"热","pinyin":"rè","meaning":"nóng","example":"今天太热了。","exampleVi":"Hôm nay nóng quá.","topic":"Thời tiết & thiên nhiên"},{"id":"hsk1-118","level":1,"word":"爱","pinyin":"ài","meaning":"yêu; thích","example":"我爱我的家。","exampleVi":"Tôi yêu gia đình mình.","topic":"Cảm xúc"},{"id":"hsk1-119","level":1,"word":"爸爸","pinyin":"bàba","meaning":"bố; ba","example":"我爸爸是医生。","exampleVi":"Bố tôi là bác sĩ.","topic":"Gia đình"},{"id":"hsk1-120","level":1,"word":"狗","pinyin":"gǒu","meaning":"con chó","example":"这只狗很大。","exampleVi":"Con chó này rất to.","topic":"Động vật"},{"id":"hsk1-121","level":1,"word":"猫","pinyin":"māo","meaning":"con mèo","example":"我家有一只猫。","exampleVi":"Nhà tôi có một con mèo.","topic":"Động vật"},{"id":"hsk1-122","level":1,"word":"现在","pinyin":"xiànzài","meaning":"bây giờ","example":"我现在在学校。","exampleVi":"Bây giờ tôi đang ở trường.","topic":"Số đếm & thời gian"},{"id":"hsk1-123","level":1,"word":"电影","pinyin":"diànyǐng","meaning":"phim; điện ảnh","example":"我们去看电影。","exampleVi":"Chúng ta đi xem phim.","topic":"Giải trí"},{"id":"hsk1-124","level":1,"word":"电脑","pinyin":"diànnǎo","meaning":"máy tính","example":"我用电脑学习。","exampleVi":"Tôi dùng máy tính để học.","topic":"Đồ vật"},{"id":"hsk1-125","level":1,"word":"电视","pinyin":"diànshì","meaning":"tivi; truyền hình","example":"妈妈在看电视。","exampleVi":"Mẹ đang xem tivi.","topic":"Đồ vật"},{"id":"hsk1-126","level":1,"word":"的","pinyin":"de","meaning":"của; trợ từ định ngữ","example":"这是我的书。","exampleVi":"Đây là sách của tôi.","topic":"Từ chức năng"},{"id":"hsk1-127","level":1,"word":"看","pinyin":"kàn","meaning":"nhìn; xem; đọc","example":"我喜欢看电影。","exampleVi":"Tôi thích xem phim.","topic":"Hành động"},{"id":"hsk1-128","level":1,"word":"看见","pinyin":"kànjiàn","meaning":"nhìn thấy","example":"我看见王老师了。","exampleVi":"Tôi nhìn thấy thầy Vương rồi.","topic":"Hành động"},{"id":"hsk1-129","level":1,"word":"睡觉","pinyin":"shuìjiào","meaning":"ngủ","example":"我晚上十点睡觉。","exampleVi":"Tôi đi ngủ lúc mười giờ tối.","topic":"Hành động"},{"id":"hsk1-130","level":1,"word":"米饭","pinyin":"mǐfàn","meaning":"cơm","example":"我中午吃米饭。","exampleVi":"Buổi trưa tôi ăn cơm.","topic":"Ăn uống"},{"id":"hsk1-131","level":1,"word":"老师","pinyin":"lǎoshī","meaning":"giáo viên; thầy cô","example":"她是我的汉语老师。","exampleVi":"Cô ấy là giáo viên tiếng Trung của tôi.","topic":"Học tập & công việc"},{"id":"hsk1-132","level":1,"word":"能","pinyin":"néng","meaning":"có thể; có khả năng","example":"我能说一点儿汉语。","exampleVi":"Tôi có thể nói một chút tiếng Trung.","topic":"Hành động"},{"id":"hsk1-133","level":1,"word":"苹果","pinyin":"píngguǒ","meaning":"quả táo","example":"这个苹果很好吃。","exampleVi":"Quả táo này rất ngon.","topic":"Ăn uống"},{"id":"hsk1-134","level":1,"word":"茶","pinyin":"chá","meaning":"trà","example":"请喝茶。","exampleVi":"Mời uống trà.","topic":"Ăn uống"},{"id":"hsk1-135","level":1,"word":"菜","pinyin":"cài","meaning":"món ăn; rau","example":"妈妈做的菜很好吃。","exampleVi":"Món mẹ nấu rất ngon.","topic":"Ăn uống"},{"id":"hsk1-136","level":1,"word":"衣服","pinyin":"yīfu","meaning":"quần áo","example":"我想买新衣服。","exampleVi":"Tôi muốn mua quần áo mới.","topic":"Đồ vật"},{"id":"hsk1-137","level":1,"word":"认识","pinyin":"rènshi","meaning":"quen; biết; nhận biết","example":"我认识王老师。","exampleVi":"Tôi biết thầy Vương.","topic":"Giao tiếp"},{"id":"hsk1-138","level":1,"word":"说","pinyin":"shuō","meaning":"nói","example":"请说汉语。","exampleVi":"Hãy nói tiếng Trung.","topic":"Hành động"},{"id":"hsk1-139","level":1,"word":"请","pinyin":"qǐng","meaning":"mời; xin; vui lòng","example":"请坐。","exampleVi":"Mời ngồi.","topic":"Giao tiếp"},{"id":"hsk1-140","level":1,"word":"读","pinyin":"dú","meaning":"đọc","example":"我每天读汉语书。","exampleVi":"Mỗi ngày tôi đọc sách tiếng Trung.","topic":"Học tập & công việc"},{"id":"hsk1-141","level":1,"word":"谁","pinyin":"shuí","meaning":"ai","example":"她是谁？","exampleVi":"Cô ấy là ai?","topic":"Từ để hỏi"},{"id":"hsk1-142","level":1,"word":"谢谢","pinyin":"xièxie","meaning":"cảm ơn","example":"谢谢你的帮助。","exampleVi":"Cảm ơn sự giúp đỡ của bạn.","topic":"Giao tiếp"},{"id":"hsk1-143","level":1,"word":"这","pinyin":"zhè","meaning":"này; đây","example":"这是我的杯子。","exampleVi":"Đây là cốc của tôi.","topic":"Đại từ"},{"id":"hsk1-144","level":1,"word":"那","pinyin":"nà","meaning":"kia; đó","example":"那是我的学校。","exampleVi":"Kia là trường học của tôi.","topic":"Đại từ"},{"id":"hsk1-145","level":1,"word":"都","pinyin":"dōu","meaning":"đều; tất cả","example":"我们都是学生。","exampleVi":"Chúng tôi đều là học sinh.","topic":"Từ chức năng"},{"id":"hsk1-146","level":1,"word":"里","pinyin":"lǐ","meaning":"trong; bên trong","example":"杯子里有水。","exampleVi":"Trong cốc có nước.","topic":"Vị trí & phương hướng"},{"id":"hsk1-147","level":1,"word":"钱","pinyin":"qián","meaning":"tiền","example":"我没有很多钱。","exampleVi":"Tôi không có nhiều tiền.","topic":"Đồ vật"},{"id":"hsk1-148","level":1,"word":"飞机","pinyin":"fēijī","meaning":"máy bay","example":"我们坐飞机去北京。","exampleVi":"Chúng tôi đi máy bay đến Bắc Kinh.","topic":"Giao thông"},{"id":"hsk1-149","level":1,"word":"饭店","pinyin":"fàndiàn","meaning":"nhà hàng; khách sạn","example":"我们在饭店吃饭。","exampleVi":"Chúng tôi ăn cơm ở nhà hàng.","topic":"Địa điểm"},{"id":"hsk1-150","level":1,"word":"高兴","pinyin":"gāoxìng","meaning":"vui; vui mừng","example":"认识你很高兴。","exampleVi":"Rất vui được làm quen với bạn.","topic":"Cảm xúc"},{"id":"hsk2-151","level":2,"word":"一下","pinyin":"yíxià","meaning":"một chút; một lát","example":"请等一下。","exampleVi":"Vui lòng đợi một lát.","topic":"Từ chức năng"},{"id":"hsk2-152","level":2,"word":"一起","pinyin":"yìqǐ","meaning":"cùng nhau","example":"我们一起学习汉语。","exampleVi":"Chúng ta cùng học tiếng Trung.","topic":"Từ chức năng"},{"id":"hsk2-153","level":2,"word":"丈夫","pinyin":"zhàngfu","meaning":"chồng","example":"她丈夫是医生。","exampleVi":"Chồng cô ấy là bác sĩ.","topic":"Gia đình"},{"id":"hsk2-154","level":2,"word":"上班","pinyin":"shàngbān","meaning":"đi làm","example":"我爸爸八点上班。","exampleVi":"Bố tôi đi làm lúc tám giờ.","topic":"Học tập & công việc"},{"id":"hsk2-155","level":2,"word":"两","pinyin":"liǎng","meaning":"hai","example":"我有两个姐姐。","exampleVi":"Tôi có hai người chị gái.","topic":"Số đếm & thời gian"},{"id":"hsk2-156","level":2,"word":"为什么","pinyin":"wèishénme","meaning":"tại sao; vì sao","example":"你为什么学汉语？","exampleVi":"Tại sao bạn học tiếng Trung?","topic":"Từ để hỏi"},{"id":"hsk2-157","level":2,"word":"也","pinyin":"yě","meaning":"cũng","example":"我是学生，他也是学生。","exampleVi":"Tôi là học sinh, anh ấy cũng là học sinh.","topic":"Từ chức năng"},{"id":"hsk2-158","level":2,"word":"事情","pinyin":"shìqing","meaning":"sự việc; chuyện","example":"我有一件事情告诉你。","exampleVi":"Tôi có một chuyện muốn nói với bạn.","topic":"Giao tiếp"},{"id":"hsk2-159","level":2,"word":"介绍","pinyin":"jièshào","meaning":"giới thiệu","example":"我来介绍一下自己。","exampleVi":"Tôi xin giới thiệu một chút về mình.","topic":"Giao tiếp"},{"id":"hsk2-160","level":2,"word":"从","pinyin":"cóng","meaning":"từ","example":"我从学校回家。","exampleVi":"Tôi từ trường về nhà.","topic":"Vị trí & phương hướng"},{"id":"hsk2-161","level":2,"word":"件","pinyin":"jiàn","meaning":"cái; chiếc; việc (lượng từ)","example":"我买了一件衣服。","exampleVi":"Tôi đã mua một bộ quần áo.","topic":"Lượng từ"},{"id":"hsk2-162","level":2,"word":"休息","pinyin":"xiūxi","meaning":"nghỉ ngơi","example":"累了就休息一下。","exampleVi":"Mệt rồi thì nghỉ một lát.","topic":"Sức khỏe"},{"id":"hsk2-163","level":2,"word":"便宜","pinyin":"piányi","meaning":"rẻ","example":"这个西瓜很便宜。","exampleVi":"Quả dưa hấu này rất rẻ.","topic":"Miêu tả"},{"id":"hsk2-164","level":2,"word":"公共汽车","pinyin":"gōnggòngqìchē","meaning":"xe buýt","example":"我坐公共汽车上班。","exampleVi":"Tôi đi làm bằng xe buýt.","topic":"Giao thông"},{"id":"hsk2-165","level":2,"word":"公司","pinyin":"gōngsī","meaning":"công ty","example":"他在一家公司工作。","exampleVi":"Anh ấy làm việc ở một công ty.","topic":"Học tập & công việc"},{"id":"hsk2-166","level":2,"word":"再","pinyin":"zài","meaning":"lại; thêm; rồi hãy","example":"请再说一次。","exampleVi":"Vui lòng nói lại một lần nữa.","topic":"Từ chức năng"},{"id":"hsk2-167","level":2,"word":"准备","pinyin":"zhǔnbèi","meaning":"chuẩn bị","example":"我在准备明天的考试。","exampleVi":"Tôi đang chuẩn bị cho kỳ thi ngày mai.","topic":"Học tập & công việc"},{"id":"hsk2-168","level":2,"word":"出","pinyin":"chū","meaning":"ra; đi ra","example":"他走出教室了。","exampleVi":"Anh ấy đã đi ra khỏi phòng học.","topic":"Hành động"},{"id":"hsk2-169","level":2,"word":"别","pinyin":"bié","meaning":"đừng","example":"别说话，请听老师。","exampleVi":"Đừng nói chuyện, hãy nghe giáo viên.","topic":"Từ chức năng"},{"id":"hsk2-170","level":2,"word":"到","pinyin":"dào","meaning":"đến; tới","example":"我八点到公司。","exampleVi":"Tôi đến công ty lúc tám giờ.","topic":"Hành động"},{"id":"hsk2-171","level":2,"word":"千","pinyin":"qiān","meaning":"nghìn","example":"这台电脑三千块钱。","exampleVi":"Chiếc máy tính này giá ba nghìn tệ.","topic":"Số đếm & thời gian"},{"id":"hsk2-172","level":2,"word":"卖","pinyin":"mài","meaning":"bán","example":"这家商店卖水果。","exampleVi":"Cửa hàng này bán hoa quả.","topic":"Hành động"},{"id":"hsk2-173","level":2,"word":"去年","pinyin":"qùnián","meaning":"năm ngoái","example":"我去年去了北京。","exampleVi":"Năm ngoái tôi đã đi Bắc Kinh.","topic":"Số đếm & thời gian"},{"id":"hsk2-174","level":2,"word":"可以","pinyin":"kěyǐ","meaning":"có thể; được phép","example":"这里可以坐吗？","exampleVi":"Ở đây có thể ngồi không?","topic":"Hành động"},{"id":"hsk2-175","level":2,"word":"可能","pinyin":"kěnéng","meaning":"có thể; có lẽ","example":"明天可能下雨。","exampleVi":"Ngày mai có thể trời sẽ mưa.","topic":"Từ chức năng"},{"id":"hsk2-176","level":2,"word":"右边","pinyin":"yòubiān","meaning":"bên phải","example":"商店在学校右边。","exampleVi":"Cửa hàng ở bên phải trường học.","topic":"Vị trí & phương hướng"},{"id":"hsk2-177","level":2,"word":"吧","pinyin":"ba","meaning":"nhé; đi; có lẽ (trợ từ)","example":"我们一起去吧。","exampleVi":"Chúng ta cùng đi nhé.","topic":"Từ chức năng"},{"id":"hsk2-178","level":2,"word":"告诉","pinyin":"gàosù","meaning":"nói cho biết; bảo","example":"请告诉我你的名字。","exampleVi":"Hãy cho tôi biết tên của bạn.","topic":"Giao tiếp"},{"id":"hsk2-179","level":2,"word":"咖啡","pinyin":"kāfēi","meaning":"cà phê","example":"我不喜欢喝咖啡。","exampleVi":"Tôi không thích uống cà phê.","topic":"Ăn uống"},{"id":"hsk2-180","level":2,"word":"哥哥","pinyin":"gēge","meaning":"anh trai","example":"我哥哥比我高。","exampleVi":"Anh trai tôi cao hơn tôi.","topic":"Gia đình"},{"id":"hsk2-181","level":2,"word":"唱歌","pinyin":"chànggē","meaning":"hát","example":"妹妹喜欢唱歌。","exampleVi":"Em gái thích hát.","topic":"Giải trí"},{"id":"hsk2-182","level":2,"word":"因为……所以……","pinyin":"yīnwèi… suǒyǐ…","meaning":"bởi vì… nên…","example":"因为下雨，所以我没去。","exampleVi":"Vì trời mưa nên tôi đã không đi.","topic":"Từ chức năng"},{"id":"hsk2-183","level":2,"word":"外","pinyin":"wài","meaning":"ngoài; bên ngoài","example":"门外有一个人。","exampleVi":"Bên ngoài cửa có một người.","topic":"Vị trí & phương hướng"},{"id":"hsk2-184","level":2,"word":"大家","pinyin":"dàjiā","meaning":"mọi người","example":"大家好！","exampleVi":"Xin chào mọi người!","topic":"Con người"},{"id":"hsk2-185","level":2,"word":"女","pinyin":"nǚ","meaning":"nữ; con gái","example":"她是女医生。","exampleVi":"Cô ấy là bác sĩ nữ.","topic":"Con người"},{"id":"hsk2-186","level":2,"word":"好吃","pinyin":"hǎochī","meaning":"ngon","example":"妈妈做的菜很好吃。","exampleVi":"Món mẹ nấu rất ngon.","topic":"Ăn uống"},{"id":"hsk2-187","level":2,"word":"妹妹","pinyin":"mèimei","meaning":"em gái","example":"我妹妹今年十岁。","exampleVi":"Em gái tôi năm nay mười tuổi.","topic":"Gia đình"},{"id":"hsk2-188","level":2,"word":"妻子","pinyin":"qīzi","meaning":"vợ","example":"他的妻子是老师。","exampleVi":"Vợ anh ấy là giáo viên.","topic":"Gia đình"},{"id":"hsk2-189","level":2,"word":"姐姐","pinyin":"jiějie","meaning":"chị gái","example":"姐姐在医院工作。","exampleVi":"Chị gái làm việc ở bệnh viện.","topic":"Gia đình"},{"id":"hsk2-190","level":2,"word":"姓","pinyin":"xìng","meaning":"họ; mang họ","example":"我姓王。","exampleVi":"Tôi họ Vương.","topic":"Con người"},{"id":"hsk2-191","level":2,"word":"孩子","pinyin":"háizi","meaning":"đứa trẻ; con cái","example":"这个孩子很可爱。","exampleVi":"Đứa trẻ này rất đáng yêu.","topic":"Gia đình"},{"id":"hsk2-192","level":2,"word":"它","pinyin":"tā","meaning":"nó (đồ vật, động vật)","example":"它是我的猫。","exampleVi":"Nó là con mèo của tôi.","topic":"Đại từ"},{"id":"hsk2-193","level":2,"word":"完","pinyin":"wán","meaning":"xong; hết","example":"我做完作业了。","exampleVi":"Tôi làm xong bài tập rồi.","topic":"Hành động"},{"id":"hsk2-194","level":2,"word":"宾馆","pinyin":"bīnguǎn","meaning":"khách sạn","example":"我们住在这个宾馆。","exampleVi":"Chúng tôi ở khách sạn này.","topic":"Địa điểm"},{"id":"hsk2-195","level":2,"word":"对（介词）","pinyin":"duì","meaning":"đối với; với","example":"运动对身体很好。","exampleVi":"Vận động rất tốt cho cơ thể.","topic":"Từ chức năng"},{"id":"hsk2-196","level":2,"word":"对（形容词）","pinyin":"duì","meaning":"đúng; chính xác","example":"你说得对。","exampleVi":"Bạn nói đúng.","topic":"Miêu tả"},{"id":"hsk2-197","level":2,"word":"小时","pinyin":"xiǎoshí","meaning":"giờ; tiếng đồng hồ","example":"我每天学习两个小时。","exampleVi":"Mỗi ngày tôi học hai tiếng.","topic":"Số đếm & thời gian"},{"id":"hsk2-198","level":2,"word":"就","pinyin":"jiù","meaning":"liền; thì; đã","example":"我吃完饭就去学校。","exampleVi":"Ăn cơm xong tôi sẽ đi đến trường ngay.","topic":"Từ chức năng"},{"id":"hsk2-199","level":2,"word":"左边","pinyin":"zuǒbiān","meaning":"bên trái","example":"医院在学校左边。","exampleVi":"Bệnh viện ở bên trái trường học.","topic":"Vị trí & phương hướng"},{"id":"hsk2-200","level":2,"word":"已经","pinyin":"yǐjīng","meaning":"đã","example":"我已经吃饭了。","exampleVi":"Tôi đã ăn cơm rồi.","topic":"Từ chức năng"},{"id":"hsk2-201","level":2,"word":"希望","pinyin":"xīwàng","meaning":"hy vọng; mong muốn","example":"我希望明天天气好。","exampleVi":"Tôi hy vọng ngày mai thời tiết đẹp.","topic":"Cảm xúc"},{"id":"hsk2-202","level":2,"word":"帮助","pinyin":"bāngzhù","meaning":"giúp đỡ; sự giúp đỡ","example":"谢谢你的帮助。","exampleVi":"Cảm ơn sự giúp đỡ của bạn.","topic":"Giao tiếp"},{"id":"hsk2-203","level":2,"word":"开始","pinyin":"kāishǐ","meaning":"bắt đầu","example":"电影八点开始。","exampleVi":"Bộ phim bắt đầu lúc tám giờ.","topic":"Hành động"},{"id":"hsk2-204","level":2,"word":"弟弟","pinyin":"dìdi","meaning":"em trai","example":"我弟弟喜欢踢足球。","exampleVi":"Em trai tôi thích đá bóng.","topic":"Gia đình"},{"id":"hsk2-205","level":2,"word":"往","pinyin":"wǎng","meaning":"về phía; hướng tới","example":"一直往前走。","exampleVi":"Cứ đi thẳng về phía trước.","topic":"Vị trí & phương hướng"},{"id":"hsk2-206","level":2,"word":"得（助词）","pinyin":"de","meaning":"được; trợ từ bổ ngữ","example":"他跑得很快。","exampleVi":"Anh ấy chạy rất nhanh.","topic":"Từ chức năng"},{"id":"hsk2-207","level":2,"word":"忙","pinyin":"máng","meaning":"bận","example":"我今天很忙。","exampleVi":"Hôm nay tôi rất bận.","topic":"Miêu tả"},{"id":"hsk2-208","level":2,"word":"快","pinyin":"kuài","meaning":"nhanh; sắp","example":"快点儿，我们要迟到了。","exampleVi":"Nhanh lên, chúng ta sắp muộn rồi.","topic":"Miêu tả"},{"id":"hsk2-209","level":2,"word":"快乐","pinyin":"kuàilè","meaning":"vui vẻ; hạnh phúc","example":"祝你生日快乐！","exampleVi":"Chúc bạn sinh nhật vui vẻ!","topic":"Cảm xúc"},{"id":"hsk2-210","level":2,"word":"您","pinyin":"nín","meaning":"ngài; ông/bà (kính ngữ)","example":"您好，请坐。","exampleVi":"Chào ngài, mời ngồi.","topic":"Đại từ"},{"id":"hsk2-211","level":2,"word":"意思","pinyin":"yìsi","meaning":"ý nghĩa; ý","example":"这个字是什么意思？","exampleVi":"Chữ này có nghĩa là gì?","topic":"Học tập & công việc"},{"id":"hsk2-212","level":2,"word":"慢","pinyin":"màn","meaning":"chậm","example":"请说慢一点儿。","exampleVi":"Vui lòng nói chậm một chút.","topic":"Miêu tả"},{"id":"hsk2-213","level":2,"word":"懂","pinyin":"dǒng","meaning":"hiểu","example":"老师说的话我都懂。","exampleVi":"Những lời giáo viên nói tôi đều hiểu.","topic":"Học tập & công việc"},{"id":"hsk2-214","level":2,"word":"房间","pinyin":"fángjiān","meaning":"phòng","example":"我的房间很小。","exampleVi":"Phòng của tôi rất nhỏ.","topic":"Địa điểm"},{"id":"hsk2-215","level":2,"word":"手机","pinyin":"shǒujī","meaning":"điện thoại di động","example":"我的手机在桌子上。","exampleVi":"Điện thoại của tôi ở trên bàn.","topic":"Đồ vật"},{"id":"hsk2-216","level":2,"word":"手表","pinyin":"shǒubiǎo","meaning":"đồng hồ đeo tay","example":"这块手表很漂亮。","exampleVi":"Chiếc đồng hồ này rất đẹp.","topic":"Đồ vật"},{"id":"hsk2-217","level":2,"word":"打篮球","pinyin":"dǎlánqiú","meaning":"chơi bóng rổ","example":"他们下午去打篮球。","exampleVi":"Buổi chiều họ đi chơi bóng rổ.","topic":"Giải trí"},{"id":"hsk2-218","level":2,"word":"找","pinyin":"zhǎo","meaning":"tìm; tìm gặp","example":"我在找我的手机。","exampleVi":"Tôi đang tìm điện thoại của mình.","topic":"Hành động"},{"id":"hsk2-219","level":2,"word":"报纸","pinyin":"bàozhǐ","meaning":"báo","example":"爸爸每天看报纸。","exampleVi":"Bố đọc báo mỗi ngày.","topic":"Đồ vật"},{"id":"hsk2-220","level":2,"word":"教室","pinyin":"jiàoshì","meaning":"phòng học","example":"老师在教室里。","exampleVi":"Giáo viên ở trong phòng học.","topic":"Địa điểm"},{"id":"hsk2-221","level":2,"word":"新","pinyin":"xīn","meaning":"mới","example":"我买了一台新电脑。","exampleVi":"Tôi đã mua một chiếc máy tính mới.","topic":"Miêu tả"},{"id":"hsk2-222","level":2,"word":"旁边","pinyin":"pángbiān","meaning":"bên cạnh","example":"饭店在宾馆旁边。","exampleVi":"Nhà hàng ở bên cạnh khách sạn.","topic":"Vị trí & phương hướng"},{"id":"hsk2-223","level":2,"word":"旅游","pinyin":"lǚyóu","meaning":"du lịch","example":"我想去中国旅游。","exampleVi":"Tôi muốn đi du lịch Trung Quốc.","topic":"Giải trí"},{"id":"hsk2-224","level":2,"word":"日","pinyin":"rì","meaning":"ngày; nhật","example":"今天是五月一日。","exampleVi":"Hôm nay là ngày 1 tháng 5.","topic":"Số đếm & thời gian"},{"id":"hsk2-225","level":2,"word":"早上","pinyin":"zǎoshang","meaning":"buổi sáng sớm","example":"我每天早上跑步。","exampleVi":"Mỗi sáng tôi chạy bộ.","topic":"Số đếm & thời gian"},{"id":"hsk2-226","level":2,"word":"时间","pinyin":"shíjiān","meaning":"thời gian","example":"我今天没有时间。","exampleVi":"Hôm nay tôi không có thời gian.","topic":"Số đếm & thời gian"},{"id":"hsk2-227","level":2,"word":"晚上","pinyin":"wǎnshang","meaning":"buổi tối","example":"我们晚上看电影。","exampleVi":"Buổi tối chúng tôi xem phim.","topic":"Số đếm & thời gian"},{"id":"hsk2-228","level":2,"word":"晴","pinyin":"qíng","meaning":"trời quang; nắng","example":"明天是晴天。","exampleVi":"Ngày mai trời nắng.","topic":"Thời tiết & thiên nhiên"},{"id":"hsk2-229","level":2,"word":"最","pinyin":"zuì","meaning":"nhất","example":"我最喜欢汉语。","exampleVi":"Tôi thích tiếng Trung nhất.","topic":"Từ chức năng"},{"id":"hsk2-230","level":2,"word":"服务员","pinyin":"fúwùyuán","meaning":"nhân viên phục vụ","example":"服务员，请给我一杯茶。","exampleVi":"Nhân viên phục vụ, cho tôi một cốc trà.","topic":"Học tập & công việc"},{"id":"hsk2-231","level":2,"word":"机场","pinyin":"jīchǎng","meaning":"sân bay","example":"我去机场接朋友。","exampleVi":"Tôi đi sân bay đón bạn.","topic":"Giao thông"},{"id":"hsk2-232","level":2,"word":"次","pinyin":"cì","meaning":"lần (lượng từ)","example":"我去过北京两次。","exampleVi":"Tôi đã đi Bắc Kinh hai lần.","topic":"Lượng từ"},{"id":"hsk2-233","level":2,"word":"正在","pinyin":"zhèngzài","meaning":"đang","example":"他正在看电视。","exampleVi":"Anh ấy đang xem tivi.","topic":"Từ chức năng"},{"id":"hsk2-234","level":2,"word":"每","pinyin":"měi","meaning":"mỗi","example":"我每天学习汉语。","exampleVi":"Mỗi ngày tôi học tiếng Trung.","topic":"Từ chức năng"},{"id":"hsk2-235","level":2,"word":"比","pinyin":"bǐ","meaning":"so với; hơn","example":"哥哥比我高。","exampleVi":"Anh trai cao hơn tôi.","topic":"Từ chức năng"},{"id":"hsk2-236","level":2,"word":"洗","pinyin":"xǐ","meaning":"rửa; giặt","example":"吃饭前要洗手。","exampleVi":"Trước khi ăn phải rửa tay.","topic":"Hành động"},{"id":"hsk2-237","level":2,"word":"游泳","pinyin":"yóuyǒng","meaning":"bơi","example":"我喜欢去游泳。","exampleVi":"Tôi thích đi bơi.","topic":"Giải trí"},{"id":"hsk2-238","level":2,"word":"火车站","pinyin":"huǒchēzhàn","meaning":"ga tàu hỏa","example":"公共汽车到火车站。","exampleVi":"Xe buýt đi đến ga tàu hỏa.","topic":"Giao thông"},{"id":"hsk2-239","level":2,"word":"牛奶","pinyin":"niúnǎi","meaning":"sữa bò","example":"孩子每天喝牛奶。","exampleVi":"Đứa trẻ uống sữa mỗi ngày.","topic":"Ăn uống"},{"id":"hsk2-240","level":2,"word":"玩","pinyin":"wán","meaning":"chơi","example":"孩子们在外面玩。","exampleVi":"Bọn trẻ đang chơi ở bên ngoài.","topic":"Giải trí"},{"id":"hsk2-241","level":2,"word":"生日","pinyin":"shēngrì","meaning":"sinh nhật","example":"今天是我的生日。","exampleVi":"Hôm nay là sinh nhật của tôi.","topic":"Số đếm & thời gian"},{"id":"hsk2-242","level":2,"word":"生病","pinyin":"shēngbìng","meaning":"bị bệnh; ốm","example":"他生病了，要休息。","exampleVi":"Anh ấy bị ốm rồi, cần nghỉ ngơi.","topic":"Sức khỏe"},{"id":"hsk2-243","level":2,"word":"男","pinyin":"nán","meaning":"nam; con trai","example":"他是一位男老师。","exampleVi":"Anh ấy là một giáo viên nam.","topic":"Con người"},{"id":"hsk2-244","level":2,"word":"白","pinyin":"bái","meaning":"trắng","example":"我喜欢白色的衣服。","exampleVi":"Tôi thích quần áo màu trắng.","topic":"Màu sắc"},{"id":"hsk2-245","level":2,"word":"百","pinyin":"bǎi","meaning":"trăm","example":"这件衣服一百块钱。","exampleVi":"Bộ quần áo này giá một trăm tệ.","topic":"Số đếm & thời gian"},{"id":"hsk2-246","level":2,"word":"真","pinyin":"zhēn","meaning":"thật; thật sự","example":"这个西瓜真甜。","exampleVi":"Quả dưa hấu này thật ngọt.","topic":"Từ chức năng"},{"id":"hsk2-247","level":2,"word":"眼睛","pinyin":"yǎnjīng","meaning":"mắt","example":"她的眼睛很漂亮。","exampleVi":"Mắt của cô ấy rất đẹp.","topic":"Cơ thể"},{"id":"hsk2-248","level":2,"word":"着","pinyin":"zhe","meaning":"đang; trạng thái kéo dài","example":"门开着呢。","exampleVi":"Cửa đang mở.","topic":"Từ chức năng"},{"id":"hsk2-249","level":2,"word":"知道","pinyin":"zhīdao","meaning":"biết","example":"你知道他在哪儿吗？","exampleVi":"Bạn biết anh ấy ở đâu không?","topic":"Học tập & công việc"},{"id":"hsk2-250","level":2,"word":"票","pinyin":"piào","meaning":"vé","example":"我买了两张电影票。","exampleVi":"Tôi đã mua hai vé xem phim.","topic":"Đồ vật"},{"id":"hsk2-251","level":2,"word":"离","pinyin":"lí","meaning":"cách; rời khỏi","example":"我家离学校很近。","exampleVi":"Nhà tôi cách trường rất gần.","topic":"Vị trí & phương hướng"},{"id":"hsk2-252","level":2,"word":"穿","pinyin":"chuān","meaning":"mặc; đi","example":"她今天穿红衣服。","exampleVi":"Hôm nay cô ấy mặc quần áo đỏ.","topic":"Hành động"},{"id":"hsk2-253","level":2,"word":"笑","pinyin":"xiào","meaning":"cười","example":"她看着我笑了。","exampleVi":"Cô ấy nhìn tôi rồi cười.","topic":"Cảm xúc"},{"id":"hsk2-254","level":2,"word":"第一","pinyin":"dìyī","meaning":"thứ nhất; đầu tiên","example":"他考试得了第一。","exampleVi":"Anh ấy đứng thứ nhất trong kỳ thi.","topic":"Số đếm & thời gian"},{"id":"hsk2-255","level":2,"word":"等（动词）","pinyin":"děng","meaning":"đợi; chờ","example":"我在机场等你。","exampleVi":"Tôi đợi bạn ở sân bay.","topic":"Hành động"},{"id":"hsk2-256","level":2,"word":"累","pinyin":"lèi","meaning":"mệt","example":"工作一天，我很累。","exampleVi":"Làm việc cả ngày, tôi rất mệt.","topic":"Sức khỏe"},{"id":"hsk2-257","level":2,"word":"红","pinyin":"hóng","meaning":"đỏ","example":"我买了一件红衣服。","exampleVi":"Tôi đã mua một bộ quần áo đỏ.","topic":"Màu sắc"},{"id":"hsk2-258","level":2,"word":"给","pinyin":"gěi","meaning":"cho; đưa","example":"请给我一杯水。","exampleVi":"Hãy cho tôi một cốc nước.","topic":"Hành động"},{"id":"hsk2-259","level":2,"word":"羊肉","pinyin":"yángròu","meaning":"thịt cừu","example":"这个饭店的羊肉很好吃。","exampleVi":"Thịt cừu của nhà hàng này rất ngon.","topic":"Ăn uống"},{"id":"hsk2-260","level":2,"word":"考试","pinyin":"kǎoshì","meaning":"thi; kỳ thi","example":"明天我们有汉语考试。","exampleVi":"Ngày mai chúng tôi có bài thi tiếng Trung.","topic":"Học tập & công việc"},{"id":"hsk2-261","level":2,"word":"药","pinyin":"yào","meaning":"thuốc","example":"生病了要吃药。","exampleVi":"Bị ốm thì phải uống thuốc.","topic":"Sức khỏe"},{"id":"hsk2-262","level":2,"word":"虽然……但是……","pinyin":"suīrán… dànshì…","meaning":"tuy… nhưng…","example":"虽然很累，但是他很高兴。","exampleVi":"Tuy rất mệt nhưng anh ấy rất vui.","topic":"Từ chức năng"},{"id":"hsk2-263","level":2,"word":"西瓜","pinyin":"xīguā","meaning":"dưa hấu","example":"夏天我喜欢吃西瓜。","exampleVi":"Mùa hè tôi thích ăn dưa hấu.","topic":"Ăn uống"},{"id":"hsk2-264","level":2,"word":"要","pinyin":"yào","meaning":"muốn; cần; sẽ","example":"我要一杯咖啡。","exampleVi":"Tôi muốn một cốc cà phê.","topic":"Từ chức năng"},{"id":"hsk2-265","level":2,"word":"觉得","pinyin":"juéde","meaning":"cảm thấy; cho rằng","example":"我觉得这本书很好。","exampleVi":"Tôi thấy quyển sách này rất hay.","topic":"Cảm xúc"},{"id":"hsk2-266","level":2,"word":"让","pinyin":"ràng","meaning":"để; khiến; bảo","example":"老师让我读课文。","exampleVi":"Giáo viên bảo tôi đọc bài khóa.","topic":"Từ chức năng"},{"id":"hsk2-267","level":2,"word":"说话","pinyin":"shuōhuà","meaning":"nói chuyện","example":"上课时别说话。","exampleVi":"Đừng nói chuyện trong giờ học.","topic":"Giao tiếp"},{"id":"hsk2-268","level":2,"word":"课","pinyin":"kè","meaning":"bài học; tiết học","example":"下午有汉语课。","exampleVi":"Buổi chiều có tiết tiếng Trung.","topic":"Học tập & công việc"},{"id":"hsk2-269","level":2,"word":"贵","pinyin":"guì","meaning":"đắt; quý","example":"这块手表太贵了。","exampleVi":"Chiếc đồng hồ này đắt quá.","topic":"Miêu tả"},{"id":"hsk2-270","level":2,"word":"走","pinyin":"zǒu","meaning":"đi bộ; đi; rời đi","example":"我每天走路上班。","exampleVi":"Mỗi ngày tôi đi bộ đến chỗ làm.","topic":"Hành động"},{"id":"hsk2-271","level":2,"word":"起床","pinyin":"qǐchuáng","meaning":"thức dậy","example":"我每天六点起床。","exampleVi":"Mỗi ngày tôi thức dậy lúc sáu giờ.","topic":"Hành động"},{"id":"hsk2-272","level":2,"word":"跑步","pinyin":"pǎobù","meaning":"chạy bộ","example":"早上跑步对身体好。","exampleVi":"Chạy bộ buổi sáng tốt cho cơ thể.","topic":"Giải trí"},{"id":"hsk2-273","level":2,"word":"路","pinyin":"lù","meaning":"đường","example":"这条路很长。","exampleVi":"Con đường này rất dài.","topic":"Địa điểm"},{"id":"hsk2-274","level":2,"word":"跳舞","pinyin":"tiàowǔ","meaning":"nhảy múa; khiêu vũ","example":"姐姐喜欢跳舞。","exampleVi":"Chị gái thích nhảy múa.","topic":"Giải trí"},{"id":"hsk2-275","level":2,"word":"踢足球","pinyin":"tīzúqiú","meaning":"đá bóng","example":"弟弟每天下午踢足球。","exampleVi":"Em trai đá bóng mỗi buổi chiều.","topic":"Giải trí"},{"id":"hsk2-276","level":2,"word":"身体","pinyin":"shēntǐ","meaning":"cơ thể; sức khỏe","example":"运动对身体很好。","exampleVi":"Vận động rất tốt cho cơ thể.","topic":"Sức khỏe"},{"id":"hsk2-277","level":2,"word":"过（助词）","pinyin":"guo","meaning":"đã từng; qua","example":"我去过中国。","exampleVi":"Tôi đã từng đi Trung Quốc.","topic":"Từ chức năng"},{"id":"hsk2-278","level":2,"word":"运动","pinyin":"yùndòng","meaning":"vận động; thể thao","example":"我每天都做运动。","exampleVi":"Mỗi ngày tôi đều tập thể thao.","topic":"Giải trí"},{"id":"hsk2-279","level":2,"word":"近","pinyin":"jìn","meaning":"gần","example":"我家离公司很近。","exampleVi":"Nhà tôi cách công ty rất gần.","topic":"Vị trí & phương hướng"},{"id":"hsk2-280","level":2,"word":"还（副词）","pinyin":"hái","meaning":"còn; vẫn; cũng","example":"我还想喝一杯茶。","exampleVi":"Tôi vẫn muốn uống thêm một cốc trà.","topic":"Từ chức năng"},{"id":"hsk2-281","level":2,"word":"进","pinyin":"jìn","meaning":"vào; đi vào","example":"请进教室。","exampleVi":"Hãy vào phòng học.","topic":"Hành động"},{"id":"hsk2-282","level":2,"word":"远","pinyin":"yuǎn","meaning":"xa","example":"机场离我家很远。","exampleVi":"Sân bay cách nhà tôi rất xa.","topic":"Vị trí & phương hướng"},{"id":"hsk2-283","level":2,"word":"送","pinyin":"sòng","meaning":"tặng; tiễn; đưa","example":"我送你一本书。","exampleVi":"Tôi tặng bạn một quyển sách.","topic":"Hành động"},{"id":"hsk2-284","level":2,"word":"铅笔","pinyin":"qiānbǐ","meaning":"bút chì","example":"请用铅笔写字。","exampleVi":"Hãy dùng bút chì viết chữ.","topic":"Đồ vật"},{"id":"hsk2-285","level":2,"word":"错","pinyin":"cuò","meaning":"sai; nhầm","example":"这个字写错了。","exampleVi":"Chữ này viết sai rồi.","topic":"Miêu tả"},{"id":"hsk2-286","level":2,"word":"长（形容词）","pinyin":"cháng","meaning":"dài","example":"这条路很长。","exampleVi":"Con đường này rất dài.","topic":"Miêu tả"},{"id":"hsk2-287","level":2,"word":"门","pinyin":"mén","meaning":"cửa","example":"请把门打开。","exampleVi":"Hãy mở cửa ra.","topic":"Đồ vật"},{"id":"hsk2-288","level":2,"word":"问","pinyin":"wèn","meaning":"hỏi","example":"我想问老师一个问题。","exampleVi":"Tôi muốn hỏi giáo viên một câu hỏi.","topic":"Giao tiếp"},{"id":"hsk2-289","level":2,"word":"问题","pinyin":"wèntí","meaning":"vấn đề; câu hỏi","example":"这个问题不难。","exampleVi":"Câu hỏi này không khó.","topic":"Học tập & công việc"},{"id":"hsk2-290","level":2,"word":"阴","pinyin":"yīn","meaning":"âm u; nhiều mây","example":"今天是阴天。","exampleVi":"Hôm nay trời nhiều mây.","topic":"Thời tiết & thiên nhiên"},{"id":"hsk2-291","level":2,"word":"雪","pinyin":"xuě","meaning":"tuyết","example":"北京冬天常常下雪。","exampleVi":"Mùa đông ở Bắc Kinh thường có tuyết rơi.","topic":"Thời tiết & thiên nhiên"},{"id":"hsk2-292","level":2,"word":"零","pinyin":"líng","meaning":"số không; lẻ","example":"现在是十二点零五分。","exampleVi":"Bây giờ là mười hai giờ năm phút.","topic":"Số đếm & thời gian"},{"id":"hsk2-293","level":2,"word":"非常","pinyin":"fēicháng","meaning":"vô cùng; rất","example":"我非常喜欢这本书。","exampleVi":"Tôi vô cùng thích quyển sách này.","topic":"Từ chức năng"},{"id":"hsk2-294","level":2,"word":"面条","pinyin":"miàntiáo","meaning":"mì sợi","example":"我想吃一碗面条。","exampleVi":"Tôi muốn ăn một bát mì.","topic":"Ăn uống"},{"id":"hsk2-295","level":2,"word":"题","pinyin":"tí","meaning":"đề; câu hỏi","example":"这道题我不会做。","exampleVi":"Tôi không biết làm câu này.","topic":"Học tập & công việc"},{"id":"hsk2-296","level":2,"word":"颜色","pinyin":"yánsè","meaning":"màu sắc","example":"你喜欢什么颜色？","exampleVi":"Bạn thích màu gì?","topic":"Màu sắc"},{"id":"hsk2-297","level":2,"word":"高","pinyin":"gāo","meaning":"cao","example":"我哥哥一米八，很高。","exampleVi":"Anh trai tôi cao 1 mét 8, rất cao.","topic":"Miêu tả"},{"id":"hsk2-298","level":2,"word":"鱼","pinyin":"yú","meaning":"cá","example":"妈妈做的鱼很好吃。","exampleVi":"Cá mẹ nấu rất ngon.","topic":"Ăn uống"},{"id":"hsk2-299","level":2,"word":"鸡蛋","pinyin":"jīdàn","meaning":"trứng gà","example":"我早上吃一个鸡蛋。","exampleVi":"Buổi sáng tôi ăn một quả trứng gà.","topic":"Ăn uống"},{"id":"hsk2-300","level":2,"word":"黑","pinyin":"hēi","meaning":"đen","example":"他穿着黑衣服。","exampleVi":"Anh ấy đang mặc quần áo đen.","topic":"Màu sắc"}]</script>
+  <script>
+    (() => {
+      "use strict";
+
+      const DATA = JSON.parse(document.getElementById("vocabData").textContent);
+      const STORAGE_KEY = "hsk12-flashcards-v2";
+      const $ = id => document.getElementById(id);
+      const norm = value => String(value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, "")
+        .replace(/[，。！？、；：“”‘’（）()…·\-]/g, "");
+      const answerForm = value => norm(value)
+        .replace(/介词|形容词|动词|助词|副词|叹词/g, "");
+
+      let saved = loadState();
+      let pool = [...DATA];
+      let cardIndex = 0;
+      let flipped = false;
+      let quizItem = null;
+      let quizAnswered = false;
+      let quizTotal = 0;
+      let quizCorrect = 0;
+      let typingItem = null;
+      let typingTotal = 0;
+      let typingCorrect = 0;
+
+      function loadState() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          return { ratings: raw.ratings || {} };
+        } catch {
+          return { ratings: {} };
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      }
+
+      function ratingOf(item) {
+        return saved.ratings[item.id] || "new";
+      }
+
+      function surfaceWord(item) {
+        return item.word
+          .replace(/（[^）]+）/g, "")
+          .replace(/……/g, "");
+      }
+
+      function currentCard() {
+        return pool[cardIndex] || null;
+      }
+
+      function makePool(preserveId = null) {
+        const level = $("levelFilter").value;
+        const topic = $("topicFilter").value;
+        const status = $("statusFilter").value;
+        const query = norm($("searchInput").value);
+
+        pool = DATA.filter(item => {
+          const levelOk = level === "all" || String(item.level) === level;
+          const topicOk = topic === "all" || item.topic === topic;
+          const statusOk = status === "all" || ratingOf(item) === status;
+          const queryOk = !query || norm(`${item.word} ${item.pinyin} ${item.meaning} ${item.example}`).includes(query);
+          return levelOk && topicOk && statusOk && queryOk;
+        });
+
+        const retained = preserveId ? pool.findIndex(item => item.id === preserveId) : -1;
+        cardIndex = retained >= 0 ? retained : Math.min(cardIndex, Math.max(0, pool.length - 1));
+        flipped = false;
+        renderAll();
+        newQuiz();
+        newTyping();
+      }
+
+      function renderCard() {
+        const item = currentCard();
+        $("flashcard").classList.toggle("flipped", flipped);
+        $("flashcard").setAttribute("aria-pressed", String(flipped));
+
+        if (!item) {
+          $("frontWord").textContent = "空";
+          $("backWord").textContent = "Không có thẻ";
+          $("backPinyin").textContent = "";
+          $("backMeaning").textContent = "Hãy đổi bộ lọc hoặc xóa nội dung tìm kiếm.";
+          $("backExample").textContent = "";
+          $("backExampleVi").textContent = "";
+          $("cardLevel").textContent = "Bộ trống";
+          $("cardPosition").textContent = "0 / 0";
+          return;
+        }
+
+        $("frontWord").textContent = surfaceWord(item);
+        $("backWord").textContent = item.word;
+        $("backPinyin").textContent = item.pinyin;
+        $("backMeaning").textContent = item.meaning;
+        $("backExample").textContent = item.example;
+        $("backExampleVi").textContent = item.exampleVi;
+        $("cardLevel").textContent = `HSK ${item.level} · ${item.topic}`;
+        $("cardPosition").textContent = `Thẻ ${cardIndex + 1} / ${pool.length}`;
+
+        document.querySelectorAll("[data-rate]").forEach(button => {
+          const active = button.dataset.rate === ratingOf(item);
+          button.setAttribute("aria-pressed", String(active));
+          button.style.boxShadow = active ? "inset 0 0 0 2px currentColor" : "";
+        });
+      }
+
+      function renderStats() {
+        const counts = { new: 0, learning: 0, known: 0 };
+        pool.forEach(item => counts[ratingOf(item)]++);
+        const allKnown = DATA.filter(item => ratingOf(item) === "known").length;
+        const mastery = DATA.length ? Math.round(allKnown / DATA.length * 100) : 0;
+        const poolMastery = pool.length ? Math.round(counts.known / pool.length * 100) : 0;
+
+        $("totalStat").textContent = DATA.length;
+        $("poolStat").textContent = pool.length;
+        $("knownStat").textContent = allKnown;
+        $("masteryStat").textContent = `${mastery}%`;
+        $("newCount").textContent = counts.new;
+        $("learningCount").textContent = counts.learning;
+        $("knownCount").textContent = counts.known;
+        $("progressFill").style.width = `${poolMastery}%`;
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        })[char]);
+      }
+
+      function renderList() {
+        $("listCount").textContent = `${pool.length} mục`;
+        $("wordGrid").innerHTML = pool.length ? pool.map(item => {
+          const state = ratingOf(item);
+          return `
+            <article class="word-item">
+              <div class="word-item-head">
+                <div class="zh">${escapeHtml(item.word)}</div>
+                <span class="state-dot ${state}" title="${state === "known" ? "Đã nhớ" : state === "learning" ? "Đang học" : "Chưa nhớ"}"></span>
+              </div>
+              <div class="py">${escapeHtml(item.pinyin)}</div>
+              <div class="vi"><b>HSK ${item.level}</b> · ${escapeHtml(item.meaning)}</div>
+            </article>`;
+        }).join("") : `<div class="empty">Không có từ phù hợp với bộ lọc.</div>`;
+      }
+
+      function renderAll() {
+        renderCard();
+        renderStats();
+        renderList();
+      }
+
+      function flipCard(force) {
+        if (!currentCard()) return;
+        flipped = typeof force === "boolean" ? force : !flipped;
+        renderCard();
+      }
+
+      function moveCard(step) {
+        if (!pool.length) return;
+        cardIndex = (cardIndex + step + pool.length) % pool.length;
+        flipped = false;
+        renderCard();
+      }
+
+      function rateCard(value) {
+        const item = currentCard();
+        if (!item) return;
+        saved.ratings[item.id] = value;
+        saveState();
+        if ($("statusFilter").value !== "all") {
+          makePool();
+          return;
+        }
+        renderStats();
+        renderList();
+        renderCard();
+        window.setTimeout(() => moveCard(1), 160);
+      }
+
+      function shufflePool() {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        cardIndex = 0;
+        flipped = false;
+        renderAll();
+        newQuiz();
+        newTyping();
+      }
+
+      function sample(items, count, excludeId = null) {
+        const available = items.filter(item => item.id !== excludeId);
+        for (let i = available.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [available[i], available[j]] = [available[j], available[i]];
+        }
+        return available.slice(0, count);
+      }
+
+      function quizDistractors(correct, source, count = 3) {
+        const candidates = sample([...source, ...DATA], source.length + DATA.length, correct.id);
+        const usedMeanings = new Set([norm(correct.meaning)]);
+        const selected = [];
+        for (const item of candidates) {
+          const key = norm(item.meaning);
+          if (!key || usedMeanings.has(key)) continue;
+          usedMeanings.add(key);
+          selected.push(item);
+          if (selected.length === count) break;
+        }
+        return selected;
+      }
+
+      function newQuiz() {
+        const source = pool.length >= 4 ? pool : DATA;
+        quizItem = source[Math.floor(Math.random() * source.length)] || null;
+        quizAnswered = false;
+        $("nextQuizBtn").hidden = true;
+        $("quizFeedback").textContent = "";
+        $("quizFeedback").className = "feedback";
+        $("quizKicker").textContent = `Câu ${quizTotal + 1} · Điểm ${quizCorrect}/${quizTotal}`;
+
+        if (!quizItem) {
+          $("quizWord").textContent = "空";
+          $("quizOptions").innerHTML = "";
+          return;
+        }
+
+        $("quizWord").textContent = surfaceWord(quizItem);
+        const choices = [quizItem, ...quizDistractors(quizItem, source)]
+          .sort(() => Math.random() - .5);
+        $("quizOptions").innerHTML = choices.map(item =>
+          `<button class="quiz-option" type="button" data-choice="${item.id}">${escapeHtml(item.meaning)}</button>`
+        ).join("");
+      }
+
+      function answerQuiz(button) {
+        if (quizAnswered || !quizItem) return;
+        quizAnswered = true;
+        quizTotal++;
+        const correct = button.dataset.choice === quizItem.id;
+        if (correct) quizCorrect++;
+
+        document.querySelectorAll(".quiz-option").forEach(option => {
+          option.disabled = true;
+          if (option.dataset.choice === quizItem.id) option.classList.add("correct");
+          else if (option === button) option.classList.add("wrong");
+        });
+
+        $("quizFeedback").textContent = correct
+          ? `Chính xác · ${quizItem.pinyin}`
+          : `Chưa đúng · ${quizItem.word} — ${quizItem.pinyin} — ${quizItem.meaning}`;
+        $("quizFeedback").className = `feedback ${correct ? "good-text" : "bad-text"}`;
+        $("quizKicker").textContent = `Đã làm ${quizTotal} câu · Điểm ${quizCorrect}/${quizTotal}`;
+        $("nextQuizBtn").hidden = false;
+      }
+
+      function newTyping() {
+        const source = pool.length ? pool : DATA;
+        typingItem = source[Math.floor(Math.random() * source.length)] || null;
+        $("typingInput").value = "";
+        $("typingKicker").textContent = `Câu ${typingTotal + 1} · Đúng ${typingCorrect}/${typingTotal}`;
+        $("typingAnswer").innerHTML = `<span style="color:var(--muted)">Nhập đáp án rồi bấm “Kiểm tra”.</span>`;
+
+        if (!typingItem) {
+          $("typingMeaning").textContent = "Không có từ";
+          $("typingExampleVi").textContent = "";
+          return;
+        }
+
+        $("typingMeaning").textContent = typingItem.meaning;
+        $("typingExampleVi").textContent = `Ví dụ: ${typingItem.exampleVi}`;
+      }
+
+      function showTypingAnswer(message = "") {
+        if (!typingItem) return;
+        $("typingAnswer").innerHTML = `
+          ${message ? `<div style="margin-bottom:6px;font-weight:800">${escapeHtml(message)}</div>` : ""}
+          <div class="zh">${escapeHtml(typingItem.word)}</div>
+          <div class="py">${escapeHtml(typingItem.pinyin)}</div>
+          <div style="margin-top:5px;color:var(--muted)">${escapeHtml(typingItem.example)}</div>`;
+      }
+
+      function checkTyping(event) {
+        event.preventDefault();
+        if (!typingItem) return;
+        const given = answerForm($("typingInput").value);
+        const accepted = answerForm(surfaceWord(typingItem));
+        typingTotal++;
+        const correct = Boolean(given && given === accepted);
+        if (correct) typingCorrect++;
+        $("typingKicker").textContent = `Đã làm ${typingTotal} câu · Đúng ${typingCorrect}/${typingTotal}`;
+        showTypingAnswer(correct ? "Chính xác!" : "Chưa đúng, xem lại đáp án:");
+      }
+
+      function speakCurrent() {
+        const item = currentCard();
+        if (!item || !("speechSynthesis" in window)) return;
+        speechSynthesis.cancel();
+        const speech = new SpeechSynthesisUtterance(surfaceWord(item));
+        speech.lang = "zh-CN";
+        speech.rate = .78;
+        speechSynthesis.speak(speech);
+      }
+
+      function switchTab(panelId) {
+        document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.tab === panelId));
+        document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("active", panel.id === panelId));
+        if (panelId === "typingPanel") window.setTimeout(() => $("typingInput").focus(), 80);
+      }
+
+      function initTopics() {
+        const topics = [...new Set(DATA.map(item => item.topic))].sort((a, b) => a.localeCompare(b, "vi"));
+        $("topicFilter").insertAdjacentHTML("beforeend", topics.map(topic =>
+          `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}</option>`
+        ).join(""));
+      }
+
+      document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => switchTab(tab.dataset.tab)));
+      ["levelFilter", "topicFilter", "statusFilter"].forEach(id =>
+        $(id).addEventListener("change", () => makePool(currentCard()?.id))
+      );
+      $("searchInput").addEventListener("input", () => makePool(currentCard()?.id));
+      $("shuffleBtn").addEventListener("click", shufflePool);
+      $("flashcard").addEventListener("click", () => flipCard());
+      $("flashcard").addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          flipCard();
+        }
+      });
+      $("flipBtn").addEventListener("click", () => flipCard());
+      $("prevBtn").addEventListener("click", () => moveCard(-1));
+      $("nextBtn").addEventListener("click", () => moveCard(1));
+      $("speakBtn").addEventListener("click", speakCurrent);
+      document.querySelectorAll("[data-rate]").forEach(button =>
+        button.addEventListener("click", () => rateCard(button.dataset.rate))
+      );
+      $("resetBtn").addEventListener("click", () => {
+        if (!confirm("Xóa toàn bộ trạng thái Chưa nhớ / Đang học / Đã nhớ?")) return;
+        saved = { ratings: {} };
+        saveState();
+        makePool();
+      });
+      $("printBtn").addEventListener("click", () => {
+        switchTab("listPanel");
+        window.print();
+      });
+      $("quizOptions").addEventListener("click", event => {
+        const button = event.target.closest("[data-choice]");
+        if (button) answerQuiz(button);
+      });
+      $("nextQuizBtn").addEventListener("click", newQuiz);
+      $("typingForm").addEventListener("submit", checkTyping);
+      $("showTypingBtn").addEventListener("click", () => showTypingAnswer("Đáp án:"));
+      $("nextTypingBtn").addEventListener("click", () => {
+        newTyping();
+        $("typingInput").focus();
+      });
+
+      document.addEventListener("keydown", event => {
+        const activeTag = document.activeElement?.tagName;
+        if (activeTag === "INPUT" || activeTag === "SELECT" || activeTag === "TEXTAREA") return;
+        const cardsActive = $("cardsPanel").classList.contains("active");
+        if (!cardsActive) return;
+        if (event.key === " ") { event.preventDefault(); flipCard(); }
+        if (event.key === "ArrowLeft") moveCard(-1);
+        if (event.key === "ArrowRight") moveCard(1);
+        if (event.key === "1") rateCard("new");
+        if (event.key === "2") rateCard("learning");
+        if (event.key === "3") rateCard("known");
+      });
+
+      initTopics();
+      renderAll();
+      newQuiz();
+      newTyping();
+    })();
+  </script>
+</body>
+</html>
